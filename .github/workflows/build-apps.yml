@@ -34,9 +34,9 @@ jobs:
       - name: Build web assets
         run: pnpm build
       - name: Create Android project
+        run: pnpm exec cap add android || test -d android
       - name: Generate Android icons
         run: pnpm dlx @capacitor/assets generate --android --iconBackgroundColor '#0f2942' || true
-        run: pnpm exec cap add android || test -d android
       - name: Sync web assets
         run: pnpm exec cap sync android
       - name: Build APK
@@ -67,8 +67,6 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Generate Tauri icons
-        run: pnpm exec tauri icon public/icon.png
       - name: Build Tauri app
         run: pnpm tauri:build
       - name: Collect EXE
