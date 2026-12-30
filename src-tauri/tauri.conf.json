@@ -3,7 +3,35 @@
   "productName": "Watheeq",
   "version": "0.1.0",
   "identifier": "com.aosoftware.watheeq",
-  "build": { "beforeDevCommand": "pnpm dev", "beforeBuildCommand": "pnpm build", "devUrl": "http://localhost:3000", "frontendDist": "../dist" },
-  "app": { "windows": [{ "title": "وَثيق — نظام محاسبي وإداري", "width": 1280, "height": 820, "resizable": true, "fullscreen": false }], "security": { "csp": null } },
-  "bundle": { "active": true, "targets": ["msi", "nsis"], "icon": ["../assets/images/icon.png"] }
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build",
+    "devUrl": "http://localhost:3000",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "\u0648\u064e\u062b\u064a\u0642 \u2014 \u0646\u0638\u0627\u0645 \u0645\u062d\u0627\u0633\u0628\u064a \u0648\u0625\u062f\u0627\u0631\u064a",
+        "width": 1280,
+        "height": 820,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "msi",
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ]
+  }
 }
