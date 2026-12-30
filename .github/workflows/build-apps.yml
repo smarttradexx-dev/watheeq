@@ -28,7 +28,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build web assets
@@ -65,6 +65,8 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Generate Tauri icons
+        run: pnpm exec tauri icon public/icon.svg || pnpm exec tauri icon assets/images/icon.png || true
       - name: Build Tauri app
         run: pnpm tauri:build
       - name: Collect EXE
