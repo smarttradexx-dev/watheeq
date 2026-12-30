@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS licenses (id TEXT PRIMARY KEY, license_key TEXT NOT NULL UNIQUE, business_name TEXT, is_active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS settings (id TEXT PRIMARY KEY, business_name TEXT NOT NULL, business_type TEXT NOT NULL, base_currency TEXT NOT NULL, license_key TEXT NOT NULL, exchange_rates TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS invoices (id TEXT PRIMARY KEY, invoice_number TEXT NOT NULL UNIQUE, invoice_type TEXT NOT NULL, total REAL NOT NULL, currency TEXT NOT NULL, payment_status TEXT NOT NULL, payload_json TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS journal_entries (id TEXT PRIMARY KEY, description TEXT NOT NULL, entry_date TEXT NOT NULL, payload_json TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS audit_logs (id TEXT PRIMARY KEY, entity_type TEXT NOT NULL, entity_id TEXT NOT NULL, action TEXT NOT NULL, payload_json TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+INSERT OR IGNORE INTO licenses (id, license_key, business_name) VALUES ('demo', 'DEMO-LOCAL', 'متجر الميرة');

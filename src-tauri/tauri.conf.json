@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Watheeq",
+  "version": "0.1.0",
+  "identifier": "com.aosoftware.watheeq",
+  "build": { "beforeDevCommand": "pnpm dev", "beforeBuildCommand": "pnpm build", "devUrl": "http://localhost:3000", "frontendDist": "../dist" },
+  "app": { "windows": [{ "title": "وَثيق — نظام محاسبي وإداري", "width": 1280, "height": 820, "resizable": true, "fullscreen": false }], "security": { "csp": null } },
+  "bundle": { "active": true, "targets": ["msi", "nsis"], "icon": ["../assets/images/icon.png"] }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "watheeq",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.4.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "worker:check": "tsc -p worker/tsconfig.json",
+    "cap:sync": "pnpm build && cap sync",
+    "android:build": "pnpm cap:sync && cap build android",
+    "tauri:build": "pnpm build && tauri build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "dexie": "^4.0.11",
+    "hono": "^4.6.14",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.7",
+    "xlsx": "^0.18.5"
+  },
+  "onlyBuiltDependencies": ["esbuild"],
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241224.0",
+    "@tauri-apps/cli": "^2.8.4",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

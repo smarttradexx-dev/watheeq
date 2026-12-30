@@ -1,0 +1,12 @@
+name = "watheeq-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "watheeq"
+database_id = "111fc667-b317-485a-8453-eaa4ff46a438"
+migrations_dir = "../../db/d1-migrations"
+
+[vars]
+APP_ORIGIN = "https://watheeq.example.com"
