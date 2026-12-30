@@ -1,17 +1,13 @@
 name: Build Watheeq Apps
-
 on:
   workflow_dispatch:
   push:
     branches: [main]
-
 permissions:
   contents: read
-
 env:
   NODE_VERSION: '20'
   PNPM_VERSION: '10.4.1'
-
 jobs:
   android:
     name: Android APK
@@ -32,27 +28,23 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+          java-version: '17'
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build web assets
         run: pnpm build
       - name: Create Android project
-        run: pnpm exec cap add android
+        run: pnpm exec cap add android || test -d android
       - name: Sync web assets
         run: pnpm exec cap sync android
-      - name: Build release APK
+      - name: Build APK
         working-directory: android
-        run: ./gradlew assembleRelease
-      - name: Rename APK
-        run: mkdir -p release && cp android/app/build/outputs/apk/release/app-release-unsigned.apk release/Watheeq.apk
+        run: chmod +x gradlew && ./gradlew assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Watheeq-APK
-          path: release/Watheeq.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
 
   windows:
     name: Windows EXE
@@ -78,8 +70,8 @@ jobs:
       - name: Collect EXE
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path release | Out-Null
-          $exe = Get-ChildItem -Path src-tauri/target/release/bundle -Filter *.exe -Recurse | Select-Object -First 1
+          New-Item -ItemType Directory -Force -Path release
+          $exe = Get-ChildItem -Path src-tauri/target/release/bundle/nsis -Filter *.exe | Select-Object -First 1
           Copy-Item $exe.FullName release/Watheeq.exe
       - name: Upload EXE
         uses: actions/upload-artifact@v4
