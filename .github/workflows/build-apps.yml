@@ -34,6 +34,8 @@ jobs:
       - name: Build web assets
         run: pnpm build
       - name: Create Android project
+      - name: Generate Android icons
+        run: pnpm dlx @capacitor/assets generate --android --iconBackgroundColor '#0f2942' || true
         run: pnpm exec cap add android || test -d android
       - name: Sync web assets
         run: pnpm exec cap sync android
