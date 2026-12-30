@@ -169,3 +169,5 @@ h1 { color: var(--navy); font-size: 27px; letter-spacing: -.7px; line-height: 1.
 @media (max-width: 900px) { .integration-form, .whatsapp-form { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .integration-form, .whatsapp-form { grid-template-columns: 1fr; } .generated-key { align-items: flex-start; flex-direction: column; } }
 .login-card { text-align: right; }.auth-switch, .local-preview-button { display: block; width: 100%; background: transparent; color: var(--teal); font-size: 10px; margin-top: 13px; text-align: center; }.local-preview-button { color: #9aa6ab; font-size: 9px; }.auth-switch:hover, .local-preview-button:hover { text-decoration: underline; }
+
+.brand-mark { width: 64px !important; height: 64px !important; min-width: 64px !important; object-fit: contain !important; border-radius: 14px !important; padding: 0 !important; background: transparent !important; }
