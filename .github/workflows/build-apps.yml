@@ -68,12 +68,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build Tauri app
-        run: pnpm tauri:build
+        run: pnpm exec tauri build --bundles msi
       - name: Collect EXE
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path release
-          $exe = Get-ChildItem -Path src-tauri/target/release/bundle/nsis -Filter *.exe | Select-Object -First 1
+          $exe = Get-ChildItem -Path src-tauri/target/release -Filter watheeq.exe | Select-Object -First 1
           Copy-Item $exe.FullName release/Watheeq.exe
       - name: Upload EXE
         uses: actions/upload-artifact@v4
