@@ -66,7 +66,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Generate Tauri icons
-        run: pnpm exec tauri icon public/icon.svg || pnpm exec tauri icon assets/images/icon.png || true
+        run: pnpm exec tauri icon public/icon.png
       - name: Build Tauri app
         run: pnpm tauri:build
       - name: Collect EXE
