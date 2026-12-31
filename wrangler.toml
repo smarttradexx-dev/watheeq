@@ -11,3 +11,8 @@ not_found_handling = "single-page-application"
 binding = "DB"
 database_name = "watheeq-db"
 database_id = "111fc667-b317-485a-8453-eaa4ff46a438"
+
+[vars]
+SESSION_SECRET = "AoSoftware_Watheeq_Session_Secret_2026_Secure"
+INTEGRATION_ENCRYPTION_KEY = "AoSoftware_Watheeq_Integration_Key_2026_32B"
+WHATSAPP_VERIFY_TOKEN = "AoSoftware_Watheeq_WhatsApp_Verify_2026"
