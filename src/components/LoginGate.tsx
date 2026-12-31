@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 export function LoginGate({ onAuthenticated }: { onAuthenticated: () => void }) {
-  const apiBase = import.meta.env.VITE_API_BASE_URL || '/api'
+  const apiBase = import.meta.env.VITE_API_BASE_URL || 'https://watheeq.elomary-sh.workers.dev/api'
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')

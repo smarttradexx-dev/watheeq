@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 export function SettingsExtras({ showToast }: { showToast: (message: string) => void }) {
-  const apiBase = import.meta.env.VITE_API_BASE_URL || '/api'
+  const apiBase = import.meta.env.VITE_API_BASE_URL || 'https://watheeq.elomary-sh.workers.dev/api'
   const [developerPassword, setDeveloperPassword] = useState('')
   const [businessName, setBusinessName] = useState('')
   const [generatedKey, setGeneratedKey] = useState('')
