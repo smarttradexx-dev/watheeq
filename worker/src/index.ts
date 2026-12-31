@@ -20,7 +20,7 @@ const app = new Hono<Env>()
 app.use('/api/*', cors({ origin: (origin) => origin || '*', credentials: true }))
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
-const ITERATIONS = 120_000
+const ITERATIONS = 100_000
 
 function bytesToB64(bytes: ArrayBuffer | Uint8Array) { const view = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes); let binary = ''; for (const byte of view) binary += String.fromCharCode(byte); return btoa(binary) }
 function b64ToBytes(value: string) { const binary = atob(value); return Uint8Array.from(binary, (char) => char.charCodeAt(0)) }
